@@ -1,0 +1,64 @@
+class_name InventoryFailureReason
+extends RefCounted
+## Typed diagnostic reason kept separate from the public result code.
+
+enum Code {
+	NONE,
+	INVALID_COMMAND,
+	INVALID_ITEM,
+	INVALID_CONTAINER,
+	INSUFFICIENT_QUANTITY,
+	NO_SPACE,
+	INVALID_TARGET,
+	RESERVATION_NOT_FOUND,
+	RESERVATION_CONFLICT,
+	DUPLICATE_CORRELATION,
+	ITEM_INSTANCE_NOT_FOUND,
+	RESOURCE_NOT_FOUND,
+	INVALID_RESOURCE_DELTA,
+	INSUFFICIENT_RESOURCE,
+	STALE_OPERATION,
+	ROLLBACK,
+	UNKNOWN,
+}
+
+
+static func from_result_code(code: InventoryResultCode.Code) -> Code:
+	match code:
+		InventoryResultCode.Code.OK: return Code.NONE
+		InventoryResultCode.Code.DUPLICATE: return Code.DUPLICATE_CORRELATION
+		InventoryResultCode.Code.STALE: return Code.STALE_OPERATION
+		InventoryResultCode.Code.INVALID_COMMAND: return Code.INVALID_COMMAND
+		InventoryResultCode.Code.INVALID_ITEM: return Code.INVALID_ITEM
+		InventoryResultCode.Code.INVALID_CONTAINER: return Code.INVALID_CONTAINER
+		InventoryResultCode.Code.INSUFFICIENT_QUANTITY: return Code.INSUFFICIENT_QUANTITY
+		InventoryResultCode.Code.NO_SPACE: return Code.NO_SPACE
+		InventoryResultCode.Code.INVALID_TARGET: return Code.INVALID_TARGET
+		InventoryResultCode.Code.RESERVATION_NOT_FOUND: return Code.RESERVATION_NOT_FOUND
+		InventoryResultCode.Code.RESERVATION_CONFLICT: return Code.RESERVATION_CONFLICT
+		InventoryResultCode.Code.ITEM_INSTANCE_NOT_FOUND: return Code.ITEM_INSTANCE_NOT_FOUND
+		InventoryResultCode.Code.RESOURCE_NOT_FOUND: return Code.RESOURCE_NOT_FOUND
+		InventoryResultCode.Code.INVALID_RESOURCE_DELTA: return Code.INVALID_RESOURCE_DELTA
+		InventoryResultCode.Code.INSUFFICIENT_RESOURCE: return Code.INSUFFICIENT_RESOURCE
+		_: return Code.UNKNOWN
+
+
+static func name(reason: Code) -> String:
+	match reason:
+		Code.NONE: return "NONE"
+		Code.INVALID_COMMAND: return "INVALID_COMMAND"
+		Code.INVALID_ITEM: return "INVALID_ITEM"
+		Code.INVALID_CONTAINER: return "INVALID_CONTAINER"
+		Code.INSUFFICIENT_QUANTITY: return "INSUFFICIENT_QUANTITY"
+		Code.NO_SPACE: return "NO_SPACE"
+		Code.INVALID_TARGET: return "INVALID_TARGET"
+		Code.RESERVATION_NOT_FOUND: return "RESERVATION_NOT_FOUND"
+		Code.RESERVATION_CONFLICT: return "RESERVATION_CONFLICT"
+		Code.DUPLICATE_CORRELATION: return "DUPLICATE_CORRELATION"
+		Code.ITEM_INSTANCE_NOT_FOUND: return "ITEM_INSTANCE_NOT_FOUND"
+		Code.RESOURCE_NOT_FOUND: return "RESOURCE_NOT_FOUND"
+		Code.INVALID_RESOURCE_DELTA: return "INVALID_RESOURCE_DELTA"
+		Code.INSUFFICIENT_RESOURCE: return "INSUFFICIENT_RESOURCE"
+		Code.STALE_OPERATION: return "STALE_OPERATION"
+		Code.ROLLBACK: return "ROLLBACK"
+		_: return "UNKNOWN"
