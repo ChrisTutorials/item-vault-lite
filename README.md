@@ -61,4 +61,4 @@ This repository is an automated one-way release mirror of the verified **Free Li
 
 - **Full Item Vault ($15 on itch.io):** [chris-tutorials.itch.io/item-vault-godot](https://chris-tutorials.itch.io/item-vault-godot)
 - **All 3 Godot 4 Plugins Bundle ($40 — save $15):** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-plugin-bundle-all-3-plugins)
-- **Support Chris' Tutorials:** [Patreon](https://patreon.com/christutorials) · [Ko-fi](https://ko-fi.com/christutorials) · [YouTube](https://www.youtube.com/c/ChrisTutorialsYT)
+- **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/c/ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
