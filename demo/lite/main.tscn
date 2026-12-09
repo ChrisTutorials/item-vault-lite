@@ -1,0 +1,651 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="scripts/demo_main.gd" id="1_msmub"]
+[ext_resource type="Resource" path="items/backpack_type.tres" id="2_3r4ql"]
+[ext_resource type="Script" path="res://addons/item_vault/items/item_definition.gd" id="3_3qh5v"]
+[ext_resource type="Resource" path="items/wood.tres" id="4_0s2t6"]
+[ext_resource type="Resource" path="items/stone.tres" id="5_vb7w5"]
+[ext_resource type="Resource" path="items/apple.tres" id="6_amid1"]
+[ext_resource type="Resource" path="items/gem.tres" id="7_5royu"]
+[ext_resource type="Resource" path="items/iron_ore.tres" id="8_sy6vv"]
+[ext_resource type="Resource" path="items/gold_ore.tres" id="9_02f81"]
+[ext_resource type="Resource" path="items/potion.tres" id="10_yq6dc"]
+[ext_resource type="Resource" path="items/coin.tres" id="11_rhuok"]
+[ext_resource type="Theme" path="res://addons/item_vault/theme/item_vault_lite_theme.tres" id="12_d6f2q"]
+[ext_resource type="Script" path="res://addons/item_vault/pickups/pickup_2d.gd" id="13_6vemr"]
+[ext_resource type="Script" path="res://addons/item_vault/pickups/pickup_contents.gd" id="14_xec5l"]
+[ext_resource type="Texture2D" path="assets/icons/iron_ore.png" id="15_tk5yn"]
+[ext_resource type="Texture2D" path="assets/icons/gold_ore.png" id="16_es1df"]
+[ext_resource type="Texture2D" path="assets/icons/potion.png" id="17_nwv5g"]
+[ext_resource type="Texture2D" path="assets/icons/coin.png" id="18_cidaf"]
+[ext_resource type="Texture2D" path="assets/icons/wood.png" id="19_x1xes"]
+[ext_resource type="Texture2D" path="assets/icons/stone.png" id="20_36jaf"]
+[ext_resource type="Script" path="res://addons/item_vault/pickups/pickups_collector_2d.gd" id="21_oxxlq"]
+[ext_resource type="Script" path="res://addons/item_vault/item_vault_runtime.gd" id="22_mjx5a"]
+[ext_resource type="Script" path="scripts/demo_inventory_panel.gd" id="23_kkmuq"]
+
+[sub_resource type="Resource" id="Resource_mrq1a"]
+script = ExtResource("14_xec5l")
+item = ExtResource("8_sy6vv")
+quantity = 4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cw4ra"]
+radius = 34.0
+
+[sub_resource type="Resource" id="Resource_fnhe6"]
+script = ExtResource("14_xec5l")
+item = ExtResource("9_02f81")
+quantity = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8b5s7"]
+radius = 34.0
+
+[sub_resource type="Resource" id="Resource_svq0o"]
+script = ExtResource("14_xec5l")
+item = ExtResource("10_yq6dc")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y6org"]
+radius = 34.0
+
+[sub_resource type="Resource" id="Resource_etwsr"]
+script = ExtResource("14_xec5l")
+item = ExtResource("11_rhuok")
+quantity = 5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cg3kp"]
+radius = 34.0
+
+[sub_resource type="Resource" id="Resource_wkd73"]
+script = ExtResource("14_xec5l")
+item = ExtResource("4_0s2t6")
+quantity = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_demis"]
+radius = 34.0
+
+[sub_resource type="Resource" id="Resource_m6dqv"]
+script = ExtResource("14_xec5l")
+item = ExtResource("5_vb7w5")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ahifo"]
+radius = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4b4u6"]
+radius = 38.4
+
+[node name="LiteDemo" type="Node2D"]
+script = ExtResource("1_msmub")
+container_type = ExtResource("2_3r4ql")
+item_definitions = Array[ExtResource("3_3qh5v")]([ExtResource("4_0s2t6"), ExtResource("5_vb7w5"), ExtResource("6_amid1"), ExtResource("7_5royu"), ExtResource("8_sy6vv"), ExtResource("9_02f81"), ExtResource("10_yq6dc"), ExtResource("11_rhuok")])
+walk_area = Rect2(80, 184, 1192, 712)
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Backdrop" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05882353, 0.078431375, 0.09019608, 1)
+
+[node name="Arena" type="Panel" parent="."]
+offset_left = 44.0
+offset_top = 148.0
+offset_right = 1308.0
+offset_bottom = 932.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"Arena"
+
+[node name="Floor" type="Panel" parent="."]
+offset_left = 52.0
+offset_top = 156.0
+offset_right = 1300.0
+offset_bottom = 924.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"ArenaFloor"
+
+[node name="PathHorizontal" type="Panel" parent="."]
+offset_left = 52.0
+offset_top = 538.0
+offset_right = 1300.0
+offset_bottom = 542.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"ArenaPath"
+
+[node name="PathVertical" type="Panel" parent="."]
+offset_left = 674.0
+offset_top = 156.0
+offset_right = 678.0
+offset_bottom = 924.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"ArenaPath"
+
+[node name="Map" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PickupIron" type="Area2D" parent="Map"]
+position = Vector2(260, 400)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_mrq1a")
+
+[node name="Base" type="Panel" parent="Map/PickupIron"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupIron"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("15_tk5yn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="Map/PickupIron"]
+shape = SubResource("CircleShape2D_cw4ra")
+
+[node name="PickupGold" type="Area2D" parent="Map"]
+position = Vector2(500, 330)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_fnhe6")
+
+[node name="Base" type="Panel" parent="Map/PickupGold"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupGold"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("16_es1df")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="Map/PickupGold"]
+shape = SubResource("CircleShape2D_8b5s7")
+
+[node name="PickupPotion" type="Area2D" parent="Map"]
+position = Vector2(780, 360)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_svq0o")
+
+[node name="Base" type="Panel" parent="Map/PickupPotion"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupPotion"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("17_nwv5g")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="Map/PickupPotion"]
+shape = SubResource("CircleShape2D_y6org")
+
+[node name="PickupCoin" type="Area2D" parent="Map"]
+position = Vector2(1080, 350)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_etwsr")
+
+[node name="Base" type="Panel" parent="Map/PickupCoin"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupCoin"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("18_cidaf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@5" type="CollisionShape2D" parent="Map/PickupCoin"]
+shape = SubResource("CircleShape2D_cg3kp")
+
+[node name="PickupWood" type="Area2D" parent="Map"]
+position = Vector2(420, 700)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_wkd73")
+
+[node name="Base" type="Panel" parent="Map/PickupWood"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupWood"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("19_x1xes")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@6" type="CollisionShape2D" parent="Map/PickupWood"]
+shape = SubResource("CircleShape2D_demis")
+
+[node name="PickupStone" type="Area2D" parent="Map"]
+position = Vector2(940, 690)
+script = ExtResource("13_6vemr")
+contents = SubResource("Resource_m6dqv")
+
+[node name="Base" type="Panel" parent="Map/PickupStone"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"PickupBase"
+
+[node name="Icon" type="TextureRect" parent="Map/PickupStone"]
+texture_filter = 1
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+texture = ExtResource("20_36jaf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="@CollisionShape2D@7" type="CollisionShape2D" parent="Map/PickupStone"]
+shape = SubResource("CircleShape2D_ahifo")
+
+[node name="Token" type="Node2D" parent="Map"]
+position = Vector2(676, 790)
+
+[node name="Shadow" type="Panel" parent="Map/Token"]
+offset_left = -20.0
+offset_top = -14.0
+offset_right = 32.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"TokenShadow"
+
+[node name="Body" type="Panel" parent="Map/Token"]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"TokenBody"
+
+[node name="Core" type="Panel" parent="Map/Token"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+theme_type_variation = &"TokenCore"
+
+[node name="Collector" type="Area2D" parent="Map/Token"]
+script = ExtResource("21_oxxlq")
+
+[node name="@CollisionShape2D@8" type="CollisionShape2D" parent="Map/Token/Collector"]
+shape = SubResource("CircleShape2D_4b4u6")
+
+[node name="VaultRuntime" type="Node" parent="."]
+script = ExtResource("22_mjx5a")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="UIRoot" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("12_d6f2q")
+
+[node name="InventoryPanel" type="PanelContainer" parent="UI/UIRoot"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -580.0
+offset_top = -153.0
+offset_right = -52.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme_type_variation = &"InventoryPanel"
+script = ExtResource("23_kkmuq")
+
+[node name="Margin" type="MarginContainer" parent="UI/UIRoot/InventoryPanel"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/UIRoot/InventoryPanel/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"PanelTitle"
+text = "Inventory"
+
+[node name="Grid" type="GridContainer" parent="UI/UIRoot/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+columns = 4
+
+[node name="Slot0" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot0"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot0"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot1" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot1"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot1"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot2" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot2"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot2"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot3" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot3"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot3"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot4" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot4"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot4"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot5" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot5"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot5"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot6" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot6"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot6"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Slot7" type="Panel" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"InventorySlot"
+
+[node name="Icon" type="TextureRect" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot7"]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/UIRoot/InventoryPanel/Margin/VBox/Grid/Slot7"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_type_variation = &"SlotCount"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Hint" type="Label" parent="UI/UIRoot"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = -138.0
+offset_right = 1300.0
+offset_bottom = -114.0
+theme_type_variation = &"Hint"
+text = "WASD / arrow keys to move  ·  click a pickup to collect"
+horizontal_alignment = 1

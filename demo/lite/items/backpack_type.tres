@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ContainerType" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/item_vault/inventory/container_type.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"backpack"
+display_name = "Backpack"
+slot_based = true
+slot_count = 8
+max_stacks = 20

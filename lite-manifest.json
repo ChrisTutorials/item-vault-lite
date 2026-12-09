@@ -1,33 +1,36 @@
 {
   "edition": "lite",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "godot_min": "4.5",
-  "source_commit": "91ff9905f58f9dfdbcffe02243dab7b04bec83a2",
-  "bundle_dir": "item_vault_lite-1.2.0",
+  "source_commit": "9ac44e4f74f8a69b0317dc61a1d24eb03197d077",
+  "bundle_dir": "item_vault_lite-1.2.1",
   "subarchives": {
     "plugin.zip": {
-      "sha256": "6586613bd741d72c54959bed99edb9f7b95565416f21f615943d6d224ef58ca3",
-      "bytes": 102842
+      "sha256": "8b377614a7cc596d61250bb5726395aa194eb5f9cf568153e787db8571ccd49b",
+      "bytes": 104824
     },
     "templates.zip": {
-      "sha256": "be9b6ba482eedc42e06d3cb74d8ebf3bffdeaa2db9de77d31bbe6a92a0dc3a98",
-      "bytes": 2143
+      "sha256": "f2543986c8bd9d92377a87019afcbc9fd810351c5cb30923f9de34b6ac50de25",
+      "bytes": 11556
     },
     "demo.zip": {
-      "sha256": "16f49f0349bd9154e2c6594da8d9a979fcca3e37fc50186f603e2ac538d070f4",
-      "bytes": 1462,
-      "lite_demo_scenes": 0
+      "sha256": "f7ba0c01ab6cf56410689763eba0516c264b1d9c3ab33bace04587f23949f9ba",
+      "bytes": 24414,
+      "demo_root": "demo/lite",
+      "files": 25,
+      "bytes_uncompressed": 51365,
+      "lite_demo_scenes": 1
     }
   },
-  "plugin_files": 142,
-  "template_files": 3,
+  "plugin_files": 143,
+  "template_files": 16,
   "templates_excluded_full_only": 0,
   "gate": {
     "rule": "parent bundle with plugin.zip + templates.zip(lite-relevant) + demo.zip"
   },
   "parent_zip": {
-    "artifact": "item_vault_lite-1.2.0_plugin_demo_templates.zip",
-    "sha256": "08a7abdcee5204b06301bb269eab84851dcc27497e019b0bd521beb4f307c4a3",
-    "bytes": 110757
+    "artifact": "item_vault_lite-1.2.1_plugin_demo_templates.zip",
+    "sha256": "8fdeb67aa8c9820b09104dd4b5be29368b5b259713273c61ea0774d9db8ef101",
+    "bytes": 145261
   }
 }

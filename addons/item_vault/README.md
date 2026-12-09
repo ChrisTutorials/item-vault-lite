@@ -21,13 +21,61 @@ Full edition: https://christutorials.com/plugins/item-vault/
 - `Wallet` currency
 - JSON save and load with a versioned schema
 
+## The 2D demo
+
+The package includes a runnable 2D demo at `demo/lite/`: a small CC0 village map,
+six pickups, a token you move with WASD or the arrow keys (clicking a pickup also
+collects it), and a 4x2 vault panel that opens with four stacks and fills with
+icons and stack counts.
+Collecting routes through `Pickup2D` → `PickupsCollector2D` →
+`ItemVaultRuntime` → `InventoryPickupBridge` into one 8-slot `ItemContainer`.
+
+Install and enable the plugin, then open `demo/lite/main.tscn` and press F6. It
+needs no autoloads, custom input actions, or project settings. A headless
+self-check ships with it:
+
+```
+godot --headless --path <your-project> --script demo/lite/smoke.gd
+```
+
+`demo/lite/QUICKSTART.md` builds the same flow from an empty scene: the nodes to
+add, the two resources to create, and the wiring script.
+
+## Starter UI theme
+
+Lite includes a self-contained UI theme at
+`addons/item_vault/theme/item_vault_lite_theme.tres` (no fonts or external
+assets). It styles the demo's arena, token, pickup bases, inventory panel,
+slots, labels, and hint. Assign it to a `Control` to reuse it in your own UI, or
+copy its `StyleBoxFlat` variations as a starting point; the demo scene points at
+this same file.
+
+## Quick start
+
+Copy `templates/item_vault/` into your project root, then: instance
+`item_vault_runtime.tscn`, attach `starter_vault.gd` to the scene root,
+instance `collector_2d.tscn` under your player, instance `pickup_2d.tscn`,
+and assign `starter_items/backpack_type.tres` to `container_type` plus the
+`.tres` files in `starter_items/` to `item_definitions`. Run the scene and
+touching the pickup collects it. The full walkthrough is
+`demo/lite/QUICKSTART.md` (§2), and `templates/item_vault/smoke.gd` prints
+`STARTER_OK` when the starter assembly loads and connects:
+
+```
+godot --headless --path <your-project> --script templates/item_vault/smoke.gd
+```
+
 ## What the full edition adds
 
-- Crafting with recipes, multi-stage crafting, and crafting persistence
-- The generic scene spawner: `SceneSpawner2D`, `SceneSpawner3D`, and the
-  point, shape-edge, launch-force, and move-on-spawn variants
-- The 3D pickup route: `Pickup3D` and `PickupsCollector3D`
-- Shop pricing (`ShopPricePolicy`)
+| Lite | Full | Why upgrade |
+|---|---|---|
+| `Pickup2D` / `PickupsCollector2D` (2D pickups) | `Pickup3D` / `PickupsCollector3D` | 3D games need a 3D pickup route |
+| Drop tables | `SceneSpawner2D` / `SceneSpawner3D` generic spawners | Spawn drop scenes at points, along shape edges, or with launch forces |
+| `Inventory` with containers | Crafting (recipes, persistence) | Turn items into other items with saveable crafting |
+| `Wallet` currency | `ShopPricePolicy` | Buy / sell prices and shop transactions |
+
+Install the full edition over the top of the same `addons/item_vault/`
+folder — no path or script changes, and the demo keeps running.
 
 ## Spawning in Lite
 
