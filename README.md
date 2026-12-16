@@ -4,6 +4,13 @@
 
 Define an item once as a Godot `Resource` (`ItemDefinition`), then use that same item across inventories, stacks, pickups, weighted drop tables, crafting, shops, and versioned JSON save files — all in 100% readable GDScript.
 
+## Links, Demos & Full Edition
+
+- **Plugin Overview & Playable Web Demos:** [Item Vault on ChrisTutorials.com](https://christutorials.com/plugins/item-vault/)
+- **Setup Guides & GDScript API Reference:** [Item Vault Docs](https://christutorials.com/docs/item-vault/)
+- **Lite vs. Full Feature Comparison:** [Item Vault Lite vs. Full](https://christutorials.com/articles/item-vault-lite-vs-full/)
+- **Full Edition & Bundle Info:** [Get Item Vault Full on ChrisTutorials.com](https://christutorials.com/plugins/item-vault/) · [All-Plugins Bundle](https://christutorials.com/plugins/bundle/)
+
 <p align="center">
   <img src="https://img.itch.zone/aW1hZ2UvMjI1NDU5MC8yOTk1MjE3NS5naWY=/original/XXBcOY.gif" alt="Item Vault for Godot 4: character picking up dropped items into an inventory panel" width="760">
 </p>
@@ -11,7 +18,7 @@ Define an item once as a Godot `Resource` (`ItemDefinition`), then use that same
 <p align="center">
   <a href="https://christutorials.com/docs/item-vault/"><strong>Public Guides &amp; API Docs</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://chris-tutorials.itch.io/item-vault-godot#game_drop"><strong>Play Free Browser Demo</strong></a> &nbsp;&middot;&nbsp;
-  <a href="https://chris-tutorials.itch.io/item-vault-godot"><strong>Full Edition ($20 on itch.io)</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://chris-tutorials.itch.io/item-vault-godot"><strong>Full Edition</strong></a> &nbsp;&middot;&nbsp;
   <a href="https://patreon.com/christutorials"><strong>Patreon Supporters</strong></a>
 </p>
 
@@ -28,11 +35,11 @@ Define an item once as a Godot `Resource` (`ItemDefinition`), then use that same
 
 ---
 
-## Free Lite vs. Full Paid Edition ($20)
+## Free Lite vs. Full Edition
 
 This repository is an automated one-way release mirror of the verified **Free Lite** build from the main plugin repository.
 
-| Feature | Free Lite (this repo) | Full Paid Edition ($20) |
+| Feature | Free Lite (this repo) | Full Edition |
 |---|---|---|
 | Core GDScript runtime (`addons/item_vault/`) | Included | Included |
 | `ItemDefinition`, `Inventory`, stacks, transfers, `DropTable`, `InventorySave` | Included | Included |
@@ -59,15 +66,15 @@ This repository is an automated one-way release mirror of the verified **Free Li
 
 ---
 
-## Get the Full Edition or All 3 Godot 4 Plugins ($50 Bundle)
+## Get the Full Edition or All 3 Godot 4 Plugins
 
 <p align="center">
   <a href="https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar">
-    <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault) for $50 — save $20 (29% off)">
+    <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault)">
   </a>
 </p>
 
-- **Full Item Vault ($20 on itch.io):** [chris-tutorials.itch.io/item-vault-godot](https://chris-tutorials.itch.io/item-vault-godot)
-- **All 3 Godot 4 Plugins Bundle ($50 — save $20, 29% off):** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
+- **Full Item Vault:** [chris-tutorials.itch.io/item-vault-godot](https://chris-tutorials.itch.io/item-vault-godot)
+- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
 - **Related Lite repos:** [Grid Placement Lite](https://github.com/ChrisTutorials/grid-placement-lite) · [Calendar Time Lite](https://github.com/ChrisTutorials/calendar-time-lite)
 - **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/c/ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
