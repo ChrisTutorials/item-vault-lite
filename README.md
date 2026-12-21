@@ -50,6 +50,10 @@ This repository is an automated one-way release mirror of the verified **Free Li
 
 ---
 
+### Upgrade to Full
+
+You can upgrade Item Vault to Full in the same Godot project. Back up your project and close Godot. Replace `addons/item_vault/` with the Full edition’s folder of the same name, then reopen Godot and let it reimport. Keep only one edition installed. See the [official Lite vs. Full guide](https://christutorials.com/articles/item-vault-lite-vs-full/) for details.
+
 ## Quick Start
 
 1. Download the latest zip from **[Releases](https://github.com/ChrisTutorials/item-vault-lite/releases)** (or copy `addons/item_vault/` from this repo) into your Godot 4.5–4.8 project's `addons/` folder.
