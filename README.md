@@ -1,6 +1,6 @@
 # Item Vault Lite — Godot 4 Inventory, Loot & Save System
 
-**Free Lite edition of [Item Vault](https://christutorials.com/plugins/item-vault/) (`v1.2.1`) for Godot 4.5–4.8 (2D & 3D).**
+**Free Lite edition of [Item Vault](https://christutorials.com/plugins/item-vault/) for Godot 4.5–4.8 (2D & 3D).**
 
 Define an item once as a Godot `Resource` (`ItemDefinition`), then use that same item across inventories, stacks, pickups, weighted drop tables, crafting, shops, and versioned JSON save files — all in 100% readable GDScript.
 
@@ -73,12 +73,12 @@ You can upgrade Item Vault to Full in the same Godot project. Back up your proje
 ## Get the Full Edition or All 3 Godot 4 Plugins
 
 <p align="center">
-  <a href="https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar">
+  <a href="https://christutorials.com/plugins/bundle/">
     <img src="https://christutorials.com/storefront/bundle/godot-4-plugin-bundle-card.png" width="680" alt="Godot 4 Plugin Bundle: All 3 plugins (Grid Placement, Calendar Time, Item Vault)">
   </a>
 </p>
 
 - **Full Item Vault:** [chris-tutorials.itch.io/item-vault-godot](https://chris-tutorials.itch.io/item-vault-godot)
-- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://itch.io/s/229154/godot-4-systems-bundle-building-inventory-calendar)
+- **All 3 Godot 4 Plugins Bundle:** [Grid Placement + Calendar Time + Item Vault](https://christutorials.com/plugins/bundle/)
 - **Related Lite repos:** [Grid Placement Lite](https://github.com/ChrisTutorials/grid-placement-lite) · [Calendar Time Lite](https://github.com/ChrisTutorials/calendar-time-lite)
-- **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/c/ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
+- **Supporters (paid supporter tiers include download links on Patreon & YouTube Community Posts):** [Patreon](https://patreon.com/christutorials) · [YouTube Membership](https://www.youtube.com/@ChrisTutorialsYT/join) ([Community Posts](https://www.youtube.com/@ChrisTutorialsYT/posts)) · [Ko-fi](https://ko-fi.com/christutorials)
